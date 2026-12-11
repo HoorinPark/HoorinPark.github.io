@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoorin Park</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #172f54;
+      --ink: #2d3949;
+      --muted: #4c5e73;
+      --link: #205694;
+      --border: #dae3ed;
+      --surface: #f2f6fa;
+      --header-offset: 5.5rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: var(--header-offset); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font: 1rem/1.65 system-ui, sans-serif;
+      overflow-wrap: break-word;
+    }
+
+    a { color: var(--link); text-underline-offset: 0.2em; }
+    a:hover { color: var(--navy); }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+
+    .container { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      min-height: 4.5rem;
+    }
+
+    .site-name {
+      flex-shrink: 0;
+      color: var(--navy);
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .site-nav {
+      display: flex;
+      gap: clamp(0.9rem, 2.3vw, 1.8rem);
+    }
+
+    .site-nav a {
+      padding-block: 0.65rem;
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover { color: var(--link); text-decoration: underline; }
+
+    .profile-band {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: minmax(9rem, 13.75rem) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      padding-block: clamp(2rem, 6vw, 4.5rem);
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0.45rem;
+    }
+
+    h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+    h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.75rem); letter-spacing: -0.045em; }
+    .name-variants { display: block; margin-top: 0.35rem; font-size: 0.38em; letter-spacing: 0; }
+    .positions { margin: 1rem 0 1.25rem; color: var(--muted); }
+    .profile p { max-width: 74ch; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0;
+      margin: 1.4rem 0 0;
+      list-style: none;
+    }
+
+    .tags li {
+      padding: 0.25rem 0.7rem;
+      border: 1px solid #cbd9e9;
+      border-radius: 1rem;
+      background: #fff;
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .content { padding-block: 0.5rem 3.5rem; }
+    .content section { padding-top: 2.75rem; }
+    h2 {
+      margin: 0 0 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+    }
+
+    .content ul { margin: 0; padding-inline-start: 1.4rem; }
+    .content ul ul { margin-top: 0.35rem; }
+    .content li { margin-block: 0.45rem; }
+    .publication-groups > li + li { margin-top: 1.25rem; }
+    .publication-key { color: var(--muted); font-size: 0.9rem; }
+    .publication-label::before {
+      display: inline-block;
+      margin-inline-end: 0.3rem;
+      padding-inline: 0.3rem;
+      border-radius: 0.25rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      vertical-align: 0.08em;
+    }
+
+    .label-security::before { content: "S"; color: #194a82; background: #e7effa; }
+    .label-ai::before { content: "AI"; color: #881c55; background: #f6e6ef; }
+
+    .site-footer { padding-block: 2.5rem; border-top: 1px solid var(--border); background: var(--surface); }
+    .site-footer address { font-style: normal; }
+    .last-update { margin: 1.5rem 0 0; color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 44rem) {
+      :root { --header-offset: 1rem; }
+      .container { width: calc(100% - 2rem); }
+      .site-header { position: static; }
+      .header-inner { flex-wrap: wrap; gap: 0.25rem; padding-block: 0.65rem; }
+      .site-name { flex-basis: 100%; }
+      .site-nav { flex-wrap: wrap; gap: 0 1rem; }
+      .site-nav a { padding-block: 0.5rem; }
+      .profile { grid-template-columns: 1fr; gap: 1.35rem; }
+      .profile-photo { width: min(8rem, 45%); }
+      .content section { padding-top: 2rem; }
+      .content ul { padding-inline-start: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="#home">Hoorin Park</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#members">Members</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="profile-band" id="home" aria-labelledby="profile-name">
+      <div class="container profile">
+        <img class="profile-photo" src="data:image/webp;base64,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" alt="Hoorin Park" width="413" height="531">
+        <div>
+          <h1 id="profile-name">Hoorin Park <span class="name-variants"><span lang="ko">박후린</span> <span lang="ko-Hani">朴侯麟</span></span></h1>
+          <p class="positions">
+            <strong>Assistant Professor</strong> · Seoul Women's University<br>
+            Chair of the Division of Intelligent Information Security<br>
+            Head of the Cybersecurity Major
+          </p>
+          <p>I am an Assistant Professor in Department of Information Security at Seoul Women's University (SWU), working at the intersection of <b>AI systems, cybersecurity, privacy, and wireless security</b>.
+My research builds secure and trustworthy AI-based systems by combining systems prototyping with security and privacy analysis—from wireless and physical-layer systems to LLM/RAG, AI-driven security analytics, and privacy-preserving intelligent services.</p>
+          <p>Before joining SWU, I was a research professor in Future Network Center at Korea University.</p>
+          <ul class="tags" aria-label="Research areas">
+          <li>Secure &amp; Trustworthy AI</li>
+          <li>AI for Cybersecurity</li>
+          <li>Privacy-Preserving AI</li>
+          <li>Intelligent Wireless Systems</li>
+          <li>Systems Prototyping</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="container content">
+
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Academic Backgrounds</h2>
+        <ul>
+          <li>Ph.D. in Computer Science and Engineering, Department of Computer and Radio Communications Engineering, College of Information and Communication, Korea University, Seoul, Republic of Korea (Sep. 2011 - Aug. 2020)
+            <ul>
+              <li>Dissertation Title: Recycling Interference for Authentication in Backscatter Networks</li>
+              <li>Academic Advisor: Professor Wonjun Lee</li>
+            </ul>
+          </li>
+          <li>B.S. in Computer and Communication Engineering, Division of Computer and Communication Engineering, College of Information and Communication, Korea University, Seoul, Republic of Korea (Mar. 2007 - Feb. 2011)</li>
+        </ul>
+      </section>
+
+      <section id="positions" aria-labelledby="positions-heading">
+        <h2 id="positions-heading">Positions Held</h2>
+        <ul>
+          <li>Assistant Professor, Department of Information Security, Seoul Women's University, Seoul, Republic of Korea (Sep. 2021 - present)</li>
+          <li>Research Professor, Future Network Center, Korea University, Seoul, Republic of Korea (Sep. 2020 - Aug. 2021)</li>
+        </ul>
+      </section>
+
+      <section id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">Research Interests</h2>
+        <ul>
+          <li><b>Secure &amp; Trustworkthy AI:</b> reliable, secure, and privacy-aware AI-enabled systems</li>
+          <li><b>AI for Cybersecurity:</b> LLM/RAG-based security automation, intrusion detection, incident analysis, and software supply-chain security</li>
+          <li><b>Privacy-Preserving AI:</b> personal-information protection, privacy–utility evaluation, and AI-assisted privacy engineering</li>
+          <li><b>Intelligent Wireless Systems:</b> AI-enabled wireless sensing, physical-layer security, and RF-based secure communications</li>
+          <li><b>Systems Prototyping:</b> secure protocol design, vulnerability analysis, trusted execution, and real-world prototyping</li>
+        </ul>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Research Projects</h2>
+        <ul>
+          <li>Design and Development of Trustworthy and Secure LMM Guardrails for Human–AI Collaboration, Internal Research Grant, Seoul Women’s University, 2026–2027 (Principal Investigator)</li>
+          <li>Device-agnostic Wireless Network Security using Programmable Backscatter, Basic Research Program, NRF, 2022-2024 (Principal Investigator)</li>
+          <li>Development of Eavesdropping-Resilient Authentication Protocol through Signal Collisions in RFID Networking Systems, Post-doctoral research program, NRF, 2020-2021 (Principal Investigator)</li>
+          <li>Ambient Wi-Fi Backscatter Networking, NRF, 2019-2024 (Team leader, 2019-2021)</li>
+          <li>Seek &amp; Hide: Wireless Security Enhancement via Adaptive Backscatter Tagging, NRF, 2019-2020</li>
+          <li>Military Cryptography Research Center, ADD, 2017-2023 (Team leader, 2017-2020)</li>
+          <li>BackPlugged: Wearable-optimized Ultra Low-Power Wi-Fi Networking with Plugged-in Backscatter Radios, NRF, 2017-2020</li>
+          <li>aSTEAM: App-Specialized Transport for Evolvability, Autonomicity, and Measurability, NRF, Next-Generation Information Computing Development Program, 2017-2020</li>
+          <li>Backscatter-networked Wireless Power Transfer System, Samsung FTF, 2014-2016</li>
+          <li>SmartTV 2.0 Software Platform, MKE, 2011-2016</li>
+          <li>CR-enhanced VANET System Optimization, NRF, 2011-2016 (Team leader, 2013-2016) </li>
+          <li>Combinatorial Network Optimization: Towards Successful and Resilient Design of Future Networks, KOSEF WCU, 2011-2013</li>
+          <li>Intelligent HCI Research Center, Information Technology Research Center (ITRC), IITA, 2011-2013</li>
+        </ul>
+      </section>
+
+      <section id="publications" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Publications</h2>
+        <p class="publication-key">
+        <span class="publication-label label-security" aria-hidden="true"></span> Security ·
+        <span class="publication-label label-ai" aria-hidden="true"></span> AI
+        </p>
+        <ul class="publication-groups">
+          <li><strong>Journal Publications</strong>
+            <ul>
+              <li>D. Kim and <strong>H. Park</strong>, "Integrated Broadcast Storm Mitigation and Dynamic Path Planning in FANETs," vol. pp, IEEE Embedded Systems Letters 2026.</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>S. Lee, C. Kim, and <strong>H. Park</strong>, "Practical APT Group Hash Unit Profiling Framework Using TTPs," IEICE Transactions on Information and Systems, vol. E107-D, no. 12, pp. 1533-1537, December 2024.</li>
+              <li>J. Kim, <strong>H. Park</strong>, and J. Hong, "Enhancing QoS in Multicore Systems with Heterogeneous Memory Configurations," Electronics, vol. 13, no. 7, September 2024.</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><strong>H. Park</strong> and W. Lee, "Rethinking Tag Collisions for Replay and Relay Attack Resistance in Backscatter Networks," IEEE Access, vol. 11, pp. 31912-31923, March 2023. (SCI 2021 I/F: 3.476)</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><strong>H. Park</strong> and J. Hong, "BackProx: Secure Backscatter-assisted Proximity Detection for Passive Keyless Entry and Start Systems," Sensors, vol. 23, no. 4, pp. 2330-2346, February 2023. (SCI 2021 I/F: 3.847)</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><strong>H. Park</strong>, W. Jang, J. Sung, H. Roh, and W. Lee, "Combating Adversarial Covert Channels in Wi-Fi Networks," IEEE Access, vol. 10, pp. 89944-89958, August 2022. (SCI 2021 I/F: 3.476)</li>
+              <li>C. Shao, <strong>H. Park</strong>, H. Roh, W. Lee, and H. Kim, "PolarScout: Wi-Fi Interference-Resilient ZigBee Communication via Shell-Shaping," <strong>IEEE/ACM Transactions on Networking</strong>, vol. 28, no. 4, pp. 1587-1600, August 2020. (SCI 2019 I/F: 3.315; Top 17.59% Impact Factor in Computer Science, Theory &amp; Methods)</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><strong>H. Park</strong>, H. Roh, and W. Lee, "Tagora: A Collision-Exploitative RFID Authentication Protocol based on Cross-Layer Approach," IEEE Internet of Things Journal, vol. 7, no. 4, pp. 3571-3585, April 2020. (<strong>SCI 2019 I/F: 9.936; Top 1.92% Impact Factor in Computer Science, Information Systems</strong>)</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>C. Shao, W. Jang, <strong>H. Park</strong>, J. Sung, Y. Jung, and W. Lee, "Phantom Eavesdropping with Whitened RF Leakage," IEEE Wireless Communications Letters,  vol. 9, no. 2, pp. 232-235, February 2020. (SCI 2019 I/F: 4.660; Top 15.79% Impact Factor in Engineering, Electrical & Electronic)</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>G. Noh, <strong>H. Park</strong>, H. Roh, and W. Lee, "Secure and Lightweight Subflow Establishment of Multipath-TCP," IEEE Access, vol. 7, pp. 177438-177448, December 2019. (SCI 2018 I/F: 4.098; Top 14.83% Impact Factor in Computer Science, Information Systems)</li>
+              <li>C. Shao, <strong>H. Park</strong>, and W. Lee, "DeWOZ: Rethinking the Schmidl-Cox Algorithm for Detecting Wi-Fi Out of ZigBee Interference," IEEE Wireless Communications Letters,  vol. 8, no. 1, pp. 289-292, February 2019. (SCI 2017 I/F: 3.096; Top 20.95% Impact Factor in Computer Science, Information Systems)</li>
+              <li>C. Shao, <strong>H. Park</strong>, H. Roh, and W. Lee, "DOTA: Physical-Layer Decomposing and Threading for ZigBee/Wi-Fi Co-Transmission," IEEE Wireless Communications Letters,  vol. 8, no. 1, pp. 133-136, February 2019. (SCI 2017 I/F: 3.096; Top 20.95% Impact Factor in Computer Science, Information Systems)</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><strong>H. Park</strong>, J. Yu, H. Roh, and W. Lee, "SCBF: Exploiting a Collision for Authentication in Backscatter Networks," IEEE Communications Letters, vol. 21, no. 6, pp. 1413-1416, June 2017. (SCI 2017 I/F: 2.723; Top 35.63% Impact Factor in Telecommunications)</li>
+              <li>H. Roh, <strong>H. Park</strong>, C. Jung, W. Lee, and D.-Z. Du, "A Price-Based Spectrum Management Scheme with Stackelberg Game in Cooperative Cognitive Radio Networks," IEICE Transactions on Communications, vol. E95-B, no. 9, pp. 2956-2958, September 2012. (SCI 2012 I/F: 0.314)</li>
+            </ul>
+          </li>
+          <li><strong>International Conference Publications</strong>
+            <ul>
+              <li><span class="publication-label label-ai" aria-label="AI" role="img"></span>S. Han, J. Lee, W. Jang, W. Lee, and <strong>H. Park</strong>, "BeamDiff: Sensing-Aware Diffusion for Wi-Fi Beamforming Feedback Augmentation," in Proc. of the 42nd ACM/SIGAPP Symposium on Applied Computing (ACM SAC 2027), Gwangju, Republic of Korea, April 2027.</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span>J. Kim*, Y. Park* (contributed equally), R. Kwon, J. Han, and <strong>H. Park</strong>, "ORT: Unintended Text Recognition from Eyeglass Reflections in Video Conferencing Environments," in Proc. of the 41st <strong>Annual Computer Security Applications Conference (ACSAC)</strong>, Hawaii, USA, December 2025.</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>Y. An, <strong>H. Park</strong>, and W. Lee, "Signal Strength Balanced Scheduling for Secure Ambient Backscatter Networks," in Proc. of the 37th International Conference on Information Networking (ICOIN), Bangkok, Thailand, January 2023. (Best Paper Award)</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>S. Moon, <strong>H. Park</strong>, and W. Lee, "Preventing Enclave Malware with Intermediate Enclaves on Semi-honest Cloud Platforms," in Proc. of IEEE International Conference on Big Data and Smart Computing (BigComp), Jeju Island, Republic of Korea, January 2021.</li>
+              <li>G. Kim, <strong>H. Park</strong>, J. Yu, and W. Lee, "Virtual Machines Placement for Network Isolation in Clouds," in Proc. of ACM Research in Applied Computation Symposium (ACM RACS), San Antonio, TX, USA, October 2012.</li>
+              <li>H. Roh, <strong>H. Park</strong>, C. Jung, and W. Lee, "A Stackelberg Game for Spectrum Investment and Pricing in Cooperative Cognitive Radio Networks," in Proc. of the 7th International Conference on emerging Networking EXperiments and Technologies (ACM CoNEXT) Student Workshop, Tokyo, Japan, December 2011.</li>
+            </ul>
+          </li>
+          <li><strong>Domestic Conference Publications</strong>
+            <ul>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>M. Kim, E. Moon, S. Bang, J. Han, and <strong>H. Park</strong>, "Development of a Control Reachability-Based SBOM Management Platform for ROS2 Robot Software Supply Chain Security," in Proc. of Annual Conference of KIPS (ACK 2026), Seoul, Republic of Korea, November 2026. (in Korean)
+                <br>ROS2 로봇 소프트웨어 공급망 보안을 위한제어 도달성 기반 SBOM 통합 관리 플랫폼 개발</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>D. Seo, M. Kang, Y. Koo, and <strong>H. Park</strong>, "A Multi-Stage AI Guardrail for Preventing Personal Information Leakage in University Generative AI Services," in Proc. of Conference on Information Security and Cryptography Winter 2026 (CISC-W’26), Yeosu, Republic of Korea, October 2026. (in Korean)
+                <br>대학 생성형 AI 서비스의 개인정보 유출 방지를 위한 다단계 AI 가드레일</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>G. Kim, S. Jeon, and <strong>H. Park</strong>, "A Secure Protocol for Mitigating Distance Reduction Attacks in UWB SS-TWR Systems," in Proc. of the KIISE Korea Computer Congress 2025 (KIISE KCC 2026), Jeju, Republic of Korea, June 2026. (in Korean)
+                <br>UWB SS-TWR 시스템에서 거리 축소 공격 대응을 위한 보안 프로토콜 설계</li>
+              <li><span class="publication-label label-ai" aria-label="AI" role="img"></span>Y. Cheon, H. Ji, S. Kang, S. Jung, S. Kim, and <strong>H. Park</strong>, "CNN-LSTM based Device-Free Pedestrian Detection System using UWB CIR Data," in Proc. of Annual Symposium of KIPS (ASK 2026), Gangneung, Republic of Korea, May 2026. (in Korean)
+                <br>UWB CIR 데이터를 활용한 CNN-LSTM 기반 비장착형 보행자 감지 시스템</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span>R. Kwon, S. Kim, J. Yang, H. Hwang, W. Lee, and <strong>H. Park</strong>, "A Lifecycle-Based MLOps Data Protection Framework," in Proc. of the 13th Joint Conference of Korean Artificial Intelligence Association (JKAIA 2025), Seoul, Republic of Korea, November 2025.
+              </li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span>D. Kim, S. Kim, H. Cho, T. Noh, K. Ahn, Y. Lee, and <strong>H. Park</strong>, "An Automated Framework for Identifying and Responding to Security Incidents Using AWS Logs," in Proc. of Conference on Information Security and Cryptography Winter 2025 (CISC-W’25), Gwangju City, Republic of Korea, November 2025. (in Korean)
+                <br> AWS 로그 기반 침해사고식별 및 대응 자동화 프레임워크</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span>H. Na, M. Kim, D. Han, Y. Lim, D. Lee, and <strong>H. Park</strong>, "BERT-based Cyber Bullying Detection and Evidence Collection System," in Proc. of the KIISE Korea Computer Congress 2025 (KIISE KCC 2025), Jeju, Republic of Korea, June 2025. (in Korean)
+                <br> (개인정보보호)BERT 모델을 활용한 채팅 서비스 사이버 불링 탐지 및증거 수집 시스템 개발</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>S. Kim, H. Lee, Y. Lim, H. Lim, and <strong>H. Park</strong>, "ELFT: A Lightweight, Timeline-Based Mobile Forensic Tool for Field Use with Privacy Protection," in Proc. of the KIISE Korea Computer Congress 2025 (KIISE KCC 2025), Jeju, Republic of Korea, June 2025. (in Korean)
+                <br> (개인정보보호)ELFT: 개인정보보호를 고려한 타임라인 기반의 간편한 현장용 모바일 포렌식 도구</li>
+              <li>B. Han, H. Son, A. Han, and <strong>H. Park</strong>, "R U OK?: Outreach Support Mobile Application for Welfare Worker," in Proc. of the KIISE Korea Computer Congress 2025 (KIISE KCC 2025), Jeju, Republic of Korea, June 2025. (in Korean)
+                <br> R U OK?:사회복지사를 위한 아웃리치 업무 지원 모바일 애플리케이션 개발</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>H. Kim, M. Kim, Y. Jang, and <strong>H. Park</strong>, "Dynamic Security Technique through Machine Learning and SDP Integration in IoT Environment," in Proc. of Conference on Information Security and Cryptography Winter 2024 (CISC-W’24), Gwangju City, Republic of Korea, November 2024. (in Korean)
+                <br> IoT 환경에서 머신러닝과 SDP 통합을 통한 동적 보안 기법</li>
+              <li><span class="publication-label label-ai" aria-label="AI" role="img"></span>H. Yoon, M. Kang, Y. Park, H. An,  and <strong>H. Park</strong>, "Displacement-based Car Crashes Detection for Video Filtering," in Proc. of the KIISE Korea Computer Congress 2024 (KIISE KCC 2024), Jeju, Republic of Korea, June 2024. (Best Paper Award) (in Korean)
+                <br> 영상 필터링을 위한 이동 거리 분석 기반의 교통사고 탐지 기법</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>S. Lee, S. Go, Y. Shin, H. Heo, and <strong>H. Park</strong>, "Web Vulnerabilty Diagnostic Tool Utilizing Privacy Law Relationship Mapping," in Proc. of the KIISE Korea Computer Congress 2024 (KIISE KCC 2024), Jeju, Republic of Korea, June 2024. (in Korean)
+                <br> (개인정보보호)개인정보보호법 관계 매핑을 활용한 웹 취약점 진단 도구</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span>J. Dong, S. Choi, J. Jang, J. Park, and <strong>H. Park</strong>, "Automated Consent form Analysis with Privacy Policies," in Proc. of the KIISE Korea Computer Congress 2024 (KIISE KCC 2024), Jeju, Republic of Korea, June 2024. (in Korean)
+                <br> (개인정보보호)개인정보 수집 및 이용 동의서 검토 및 처리방침과의 자동 비교 분석</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>S. Kim, J. Choi, S. Lee, and <strong>H. Park</strong>, "Improvement of Automated Mapping Approaches for SaaS Security Threats based on MITRE ATT&CK" in Proc. of Conference on Information Security and Cryptography Summer 2024 (CISC-S’24
+                ), Sejong, Republic of Korea, June 2024. (in Korean)
+                <br> SaaS 보안 위협과 MITRE ATT&CK 기반 자동화 매핑 방안 제고</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>Y. Cho and <strong>H. Park</strong>, "Framework for Analyzing the Attack Surface of SBOM-based Software Supply Chains from an Attacker's Perspective" in Proc. of Conference on Information Security and Cryptography Summer 2024 (CISC-S’24
+                ), Sejong, Republic of Korea, June 2024. (in Korean)
+                <br> 공격자 관점에서 SBOM 기반 소프트웨어 공급망의 공격 표면 분석 프레임워크</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span> S. Ji, C. Kim, H. Seo, S. Lee, and <strong>H. Park</strong>, "Effective Preprocessing Techniques for Artificial Intelligence Synthetic Speech Detection," in Proc. of the KIISE Korea Software Congress 2023 (KIISE KSC 2023), Busan, Republic of Korea, December 2023. (in Korean)
+                <br> 인공지능 합성 음성 탐지를 위한 효과적인 전처리 기법</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span> S. Lee, C. Kim, and <strong>H. Park</strong>, "APT Group Tracing Framework Utilizing YARA and Cyber Intelligence," in Proc. of the KIISE Korea Software Congress 2023 (KIISE KSC 2023), Busan, Republic of Korea, December 2023. (Best Paper Award) (in Korean)
+                <br> YARA와 사이버 인텔리전스를 활용한 APT Group Tracing 프레임워크</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span> S. Won, Y. Kim, J. Lee, H. Lee, and <strong>H. Park</strong>, "Analysis of Security Vulnerabilities and Encryption Techniques for MAVLink Protocol," in Proc. of the Korean Institute of Communications and Information Sciences (KICS) Fall Conference, Gyeongju, Republic of Korea, November 2023. (in Korean)
+                <br> MAVLink 프로토콜 보안 취약점 분석 및 암호화 기법</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span> S. Kim, S. Park, Y. Chae, J. Bae, J. Lee and <strong>H. Park</strong>, "Improved Malware Packet Classification in TLS Encrypted Traffic through Hybrid Sampling," in Proc. of the Korea Society for Simulation Conference (Spring), Seoul, Republic of Korea, June 2023. (in Korean)
+                <br> 하이브리드 샘플링에 기반한 TLS 암호화 프로토콜 패킷 분류와 성능 향상 기법</li>
+              <li> S. Won, J. Shin, S. Jung, M. Choi, and <strong>H. Park</strong>, "Abnormal Driver Behavior Detection based on Wi-Fi Signal Analysis," in Proc. of the KIISE Korea Computer Congress 2023 (KIISE KCC 2023), Jeju, Republic of Korea, June 2023. (Best Paper Award) (in Korean)
+                <br> Wi-Fi 네트워크 신호 분석을 통한 차량 내 운전자 신체 이상행동 탐지 기법</li>
+              <li> <span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span>S. Kim, H. Lee, Y. Jo, E. Son, and <strong>H. Park</strong>, "Development of Privacy Statements and Consent Forms Evaluation Web Application based on Personal Information Protection Laws," in Proc. of the KIISE Korea Computer Congress 2023 (KIISE KCC 2023), Jeju, Republic of Korea, June 2023. (in Korean)
+                <br> (개인정보보호)웹 사이트 내 개인정보수집이용동의서 평가를 위한 개인정보보호법 기반 프로그램 개발</li>
+              <li> <span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span>J. Park, J. Woo, S. Lee, J. Lee, S. Kim, and <strong>H. Park</strong>, "Multiple ML Ensemble based Webtoon Source Detection
+                from Video Contents for Webtoon Copyrights Protection,"  in Proc. of the KIISE Korea Computer Congress 2023 (KIISE KCC 2023), Jeju, Republic of Korea, June 2023. (Best Paper Award) (in Korean)
+                <br> 웹툰 저작권 보호를 위한 앙상블 기법이 활용된 다중 기계학습 기반 영상 콘텐츠 판별 기법</li>
+              <li>Y. Kim, <strong>H. Park</strong>, M. Joo, and W. Lee, "UHF RFID Tag Fingerprint Extraction and Identification using Time-domain Features," in Proc. of the KIISE Korea Software Congress 2020 (KIISE KSC 2020), virtual (online) conference, December 2020. (in Korean, Outstanding Paper Award)</li>
+              <li>Y. An, <strong>H. Park</strong>, and W. Lee, "Geo-fencing using Angle-of-Arrival for Secure Wireless Networks," in Proc. of the KIISE Korea Software Congress 2020 (KIISE KSC 2020), virtual (online) conference, December 2020. (in Korean)</li>
+              <li>G. Noh, <strong>H. Park</strong>, and W. Lee, "Assurance on Freshness of 0-RTT Key Exchange Message using Intel SGX," in Proc. of the KIISE Korea Software Congress 2018 (KIISE KSC 2018), Pyeongchang, Republic of Korea, December 2018. (in Korean)</li>
+              <li>D. Kim, <strong>H. Park</strong>, and W. Lee, "Improvement of System Log Security using Intel SGX," in Proc. of the KIISE Korea Software Congress 2018 (KIISE KSC 2018), Pyeongchang, Republic of Korea, December 2018. (in Korean)</li>
+              <li><strong>H. Park</strong> and W. Lee, "RFID-based Localization for Automated Object Search," in Proc. of the 24th Joint Conference on Communications and Information (JCCI), Yeosu, Republic of Korea, April 2014. (in Korean)</li>
+              <li><strong>H. Park</strong>, M. Joo, and W. Lee, "Improving Quality of Phone Call by Volume Control App Development in Smart TV Environment," in Proc. of the Conference of Korean Institute of Information Scientists and Engineers (KIISE 2012-Fall), Daejeon, Republic of Korea, November 2012. (in Korean)</li>
+              <li>K. Kim, <strong>H. Park</strong>, and W. Lee, "Study on Routing Protocol including Channel Allocation in Wireless Data Center Networks," in Proc. of the Conference of Korean Institute of Information Scientists and Engineers (KIISE 2012-Fall), Daejeon, Republic of Korea, November 2012. (in Korean)</li>
+              <li>J. Yu, <strong>H. Park</strong>, S. Lee, D. Kim, and W. Lee, "Cooperative Routing in Wireless Multihop Relay Networks," in Proc. of the Conference of Korean Institute of Information Scientists and Engineers (KIISE 2011-Fall), Seoul, Republic of Korea, November 2011. (in Korean)</li>
+            </ul>
+          </li>
+          <li><strong>Domestic Journal Publications</strong>
+            <ul>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span>J. Kim, Y. Park, R. Kwon, Y. Paik, J. Han, and <strong>H. Park</strong>, "Preprocessing Strategies for Improving Detection of Personal Information Leakage via Eyeglass Reflections," KIISE Transactions on Computing Practice, vol. 32, no. 8, August 2026.
+                <br>안경에 반사된 개인정보 유출 탐지 향상을 위한 전처리 방안</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>S. Kim, H. Lee, Y. Lim, H. Lim, and <strong>H. Park</strong>, "ELFT+: A Field Mobile Forensic System for Media and Location-Based User Behavior Analysis," Journal of KIISC, vol. 35, no. 5, October 2025.
+                <br>ELFT+: 미디어 및 위치 기반 사용자 행위 분석을 위한 현장용 모바일 포렌식 시스템</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span>H. Jin, J. Choi, Y. Jo, Y. Hong, D. Lee, W. Shin, and <strong>H. Park</strong>, "LLM-Based Information Security Management System(ISMS) Certification Management Automation System using RAG and OCR," Journal of KIISC, vol. 35, no. 2, April 2025.
+                <br>RAG와 OCR 기술을 활용한 LLM 기반 정보보호 관리체계 (ISMS) 인증관리 자동화 시스템</li>
+              <li><span class="publication-label label-ai" aria-label="AI" role="img"></span>H. Yoon, M. Kang, Y. Park, H. An, and <strong>H. Park</strong>, "Development of an Accident Video Detector for Trauma Prevention and Proposal for an Accident Video Detection Service," Journal of KIICE, vol. 28, no. 9, pp. 1041-1050, September 2024.
+                <br> 트라우마 방지를 위한 사고 영상 탐지기 개발 및 사고 영상 검출 서비스 제안</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span>M. Kim, H. Yoon, Y. Shin, J. Choi, C. Kim, and <strong>H. Park</strong>, "Feasibility Analysis of Video Restoration and Redistribution using Vulnerabilities of Cache Management Systems," Journal of KIICE, vol. 27, no. 4, pp. 467-475, April 2023.
+                <br> 캐시 관리 시스템 취약점을 이용한 영상 복원 및 재배포 가능성 분석</li>
+              <li>Y. Kim, <strong>H. Park</strong>, M. Joo, and W. Lee, "UHF RFID Tag Identification Method Based on Physical-layer Features of Backscatter Networks," Journal of KIISE, vol. 48, no. 9, pp. 1061-1067, September 2021.
+              </li>
+            </ul>
+          </li>
+          <li><strong>Patents</strong>
+            <ul>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span><span class="publication-label label-ai" aria-label="AI" role="img"></span> H. Park, S. Kim, E. Son, H. Lee, and Y. Jo, "Apparatus and method for evaluating personal information collection and use consent documents based on the Personal Information Protection Act," Korean Patent No. 10-2873704-0000, registered on October 15, 2025.
+                <br>개인정보보호법 기반의 개인정보수집이용동의서 평가 장치 및 방법</li>
+              <li><span class="publication-label label-security" aria-label="Security" role="img"></span> W. Lee, G. Roh, H. Park, and H. Roh, “Method, Cloud Server, and Host for Secure and Lightweight Subflow Establishment in MPTCP,” Korean Patent No. 10-2300487-0000, registered on September 3, 2021.
+                <br>MPTCP의 서브플로우 보안 연결 방법 및 이를 위한 클라우드 서버, 호스트</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="awards" aria-labelledby="awards-heading">
+        <h2 id="awards-heading">Awards and Honors</h2>
+        <ul>
+          <li>Best paper award (Undergraduate), KIISE Korea Computer Congress 2024 (KIISE KCC 2024)</li>
+          <li>Best paper award (Undergraduate), KIISE Korea Software Congress 2023 (KIISE KSC 2023)</li>
+          <li>Best paper award (Undergraduate), KIISE Korea Computer Congress 2023 (KIISE KCC 2023)</li>
+          <li>Best presentation award, Korea Society for Simulation Conference (Spring) 2023</li>
+          <li>Best paper award, the 37th International Conference on Information Networking 2023 (ICOIN 2023)</li>
+          <li>Outstanding paper award, KIISE Korea Software Congress 2020 (KIISE KSC 2020)</li>
+          <li>The 100 excellent national R&amp;D achievements (researcher), Ministry of Science and ICT, 2019, <a href="http://www.sanhak.co.kr/news/articleView.html?idxno=10369">Press Cover (Korean)</a></li>
+          <li>The 2011 Smarter Application for Smarter Planet Contest Season II, IBM Korea, Centennial Anniversary Award for the 4th place, September, 2011 (out of 283 teams) <a href="https://www.etnews.com/201110040048?m=1">Press Cover (Korean),</a><a href="https://github.com/HoorinPark/HoorinPark.github.io/raw/main/SmarterAppContest.pdf"> Proceedings (Korean)</a>
+            <ul>
+              <li>Project Title - perFact: A location-based shopping application for mobile devices</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="members" aria-labelledby="members-heading">
+        <h2 id="members-heading">Members</h2>
+        <ul>
+          <li>Research Interns
+            <ul>
+              <li>류채원
+                <ul>
+                  <li>February 2026 – July 2026</li>
+                </ul>
+              </li>
+              <li>양지나
+                <ul>
+                  <li>January 2026 – May 2026</li>
+                </ul>
+              </li>
+              <li>신혜경
+                <ul>
+                  <li>July 2025 – April 2026</li>
+                </ul>
+              </li>
+              <li>방지수
+                <ul>
+                  <li>July 2025 – December 2025</li>
+                </ul>
+              </li>
+              <li>김도연
+                <ul>
+                  <li>March 2024 – February 2025, supported by a research grant from NRF in 2024</li>
+                </ul>
+              </li>
+              <li>한아림
+                <ul>
+                  <li>January 2024 – February 2025, supported by a research grant from NRF in 2024</li>
+                </ul>
+              </li>
+              <li>한도아
+                <ul>
+                  <li>September 2023 – February 2025, supported by a research grant from NRF in 2023</li>
+                </ul>
+              </li>
+              <li>이새나
+                <ul>
+                  <li>April 2023 – Feburary 2024, supported by a research grant from NRF in 2023</li>
+                </ul>
+              </li>
+              <li>조윤정 (HSpace)
+                <ul>
+                  <li>March 2023 – July 2023, supported by a research grant from NRF in 2023</li>
+                </ul>
+              </li>
+              <li>김수현 (AhnLab)
+                <ul>
+                  <li>March 2022 – February 2023, supported by a research grant from NRF in 2022</li>
+                </ul>
+              </li>
+              <li>이재연 (Korea University)
+                <ul>
+                  <li>March 2022 – February 2023, supported by a research grant from NRF in 2022</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <h2 id="contact-heading">Contact</h2>
+      <address>
+        Seoul Women's University<br>
+        R204, The 2nd Science Hall<br>
+        621, Hwarang-ro, Nowon-gu<br>
+        01797 Seoul, KR<br>
+        Email: hrpark AT swu.ac.kr
+      </address>
+      <p class="last-update">Last Update: November, 2026</p>
+    </div>
+  </footer>
+</body>
+</html>
